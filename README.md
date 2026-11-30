@@ -48,7 +48,7 @@ Host (any fs, 1-2 ch)
 
 | Indicator | Measured | Green | Orange | Red |
 |---|---|---|---|---|
-| Input LED | Level after PreGain | below -9 dB | below -3 dB | above |
+| Input LED | Input Level | below -9 dB | below -3 dB | above |
 
 Input LED thresholds are relative to a 4.5 full scale.
 
