@@ -10,4 +10,8 @@ list(APPEND PEDAL_SOURCES
   ${_FMR}/FMR_Lib/FMR_DSP_float.cpp
   ${_FMR}/FMR_NeuralDrive/FMR_GreatBungle.cpp)
   
-set_source_files_properties(${_FMR}/FMR_Lib/FMR_Neural.cpp PROPERTIES COMPILE_OPTIONS "/arch:AVX2;/fp:fast")
+if(MSVC)
+  set_source_files_properties(${_FMR}/FMR_Lib/FMR_Neural.cpp PROPERTIES COMPILE_OPTIONS "/arch:AVX2;/fp:fast")
+elseif(APPLE)
+  set_source_files_properties(${_FMR}/FMR_Lib/FMR_Neural.cpp PROPERTIES COMPILE_OPTIONS "-ffast-math")
+endif()

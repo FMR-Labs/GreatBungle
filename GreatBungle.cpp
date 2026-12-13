@@ -10,7 +10,6 @@
 
 #include <algorithm>
 
-// utiliser struct Parameters et GreatBungleDSP::SetParam pour ne pas dupliquer les infos ?
 GreatBungle::GreatBungle(const InstanceInfo& info) : iplug::Plugin(info, MakeConfig(GtBe_kNumParams, kNumPresets))
 {
   GetParam(GtBe_kGain)->InitDouble("Gain", 0.3, 0.001, 0.999, 0.001);

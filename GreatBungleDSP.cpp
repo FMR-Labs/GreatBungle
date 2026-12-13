@@ -17,7 +17,6 @@ namespace
   constexpr const char* kParamNames[] = { "gain", "tone", "volume", "clip", "comp", "shape", "footsw"};
 
   // Valeurs initiales de GreatBungle.cpp, normalisées 0..1.
-  // valeurs redondantes avec Parameters dans GreatBungleDSP.h ! Est-ce que l'on peut se passer de l'un ou de l'autres ?
   constexpr float kParamDefaults[] = { 0.3f, 0.7f, 0.5f, 0.0f, 0.5f, 0.0f, 1.0f };
 
   inline float Clamp01(float val) { return std::clamp(val, 0.0f, 1.0f); }
