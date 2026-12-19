@@ -13,7 +13,7 @@ using iplug::sample;
 
 namespace
 {
-  // Ordre = EParams du VST3 autonome (hors footswitch). Noms stables : ne jamais les renommer.
+  // Ordre = EParams du VST3 autonome. Noms stables : ne jamais les renommer.
   constexpr const char* kParamNames[] = { "gain", "tone", "volume", "clip", "comp", "shape", "footsw"};
 
   // Valeurs initiales de GreatBungle.cpp, normalisées 0..1.
@@ -153,10 +153,9 @@ void GreatBungleDSP::levelColorLed(int led, float level, float fullScale, float 
 void GreatBungleDSP::ProcessEngine(sample** inputs, sample** outputs, int nFrames, int nChans, const Parameters& params)
 {
   float inputPeak = 0.0f;
-  float outputPeak = 0.0f;
 
-  mDrive->Request(params.clip);
-  mDrive->SetEQ(params.shape);
+  mDrive->Request( params.clip );
+  mDrive->SetEQ( params.shape );
 
   for (int s = 0; s < nFrames; s++)
   {
@@ -172,23 +171,17 @@ void GreatBungleDSP::ProcessEngine(sample** inputs, sample** outputs, int nFrame
       if( params.footSw == 1 )
 	  {
         SetLed(GtBe_kCtrlLED, LedRouge, 1.0f, 0);
-	    const float input = inputs[c][s];
+	    const float input = static_cast<float>(inputs[c][s]);
         inputPeak = std::max(inputPeak, std::fabs(input));
 	    levelColorLed(GtBe_kCtrlInputLED, inputPeak, 4.5f, moins9dB, moins3dB);
 
-		const float output = currentVolume * mDrive->Process(c, (float)std::clamp(input, -4.5f, 4.5f), currentGain, currentComp, currentTone );
-	    
-        outputPeak = std::max(outputPeak, std::fabs(output));
-	    levelColorLed(GtBe_kCtrlOutputLED, outputPeak, 2.0f, moins9dB, moins3dB);
-
-	  	outputs[c][s] = output;
+	  	outputs[c][s] = currentVolume * mDrive->Process(c, (float)std::clamp(input, -4.5f, 4.5f), currentGain, currentComp, currentTone );
 	  }
       else
       {
         outputs[c][s] = inputs[c][s];
         SetLed(GtBe_kCtrlLED, LedRouge, 0.0f, 0);
         SetLed(GtBe_kCtrlInputLED, LedVerte, 0.0f, 0);
-        SetLed(GtBe_kCtrlOutputLED, LedVerte, 0.0f, 0);
       }
     }
   }

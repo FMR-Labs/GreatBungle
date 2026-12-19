@@ -25,7 +25,6 @@ enum GtBe_EParams
 enum GtBe_EControlTags
 {
   GtBe_kCtrlInputLED = 0,
-  GtBe_kCtrlOutputLED,
   GtBe_kCtrlLED,
   GtBe_kNumLeds
 };
@@ -42,9 +41,9 @@ public:
     float tone = 0.7f;
     float volume = 0.5f;
 
-    float clip = 0.0f;
+    int clip = 0;
     float comp = 0.5f;
-    float shape = 0.0f;
+    int shape = 0;
 
     int footSw = 1;
   };

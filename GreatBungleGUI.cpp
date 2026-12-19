@@ -71,7 +71,6 @@ void GreatBungleGUI::Build(iplug::igraphics::IGraphics* pGraphics, float x, floa
 
 	pGraphics->AttachControl(new IBKnobControl(gainKnob, knobBitmap, slot + GtBe_kGain));
 	pGraphics->AttachControl(new IBKnobControl(toneKnob, knobBitmap, slot + GtBe_kTone));
-//	if( displayLed )	pGraphics->AttachControl(new iplug::igraphics::ILEDControl(volumeLed, LedVerte), slot + GtBe_kCtrlOutputLED + kNumStartLED);
 	pGraphics->AttachControl(new IBKnobControl(volumeKnob, knobBitmap, slot + GtBe_kVolume));
 
 	pGraphics->AttachControl(new IBSnapLeverControl(clipSwitch, switchBitmap, slot + GtBe_kClip));
